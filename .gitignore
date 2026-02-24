@@ -1,0 +1,9 @@
+# JetBrains
+.idea/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Project files | dir
+/.claude/hooks/data/
