@@ -1,0 +1,116 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__jetbrains__list_directory_tree",
+      "mcp__jetbrains__search_in_files_by_text",
+      "mcp__jetbrains__find_files_by_name_keyword",
+      "mcp__acp__Write",
+      "mcp__acp__Edit",
+      "mcp__jetbrains__get_file_problems",
+      "mcp__plugin_figma_figma__get_design_context",
+      "mcp__plugin_figma_figma__get_screenshot",
+      "mcp__context7__resolve-library-id",
+      "mcp__context7__query-docs",
+      "Bash(ls:*)",
+      "mcp__plugin_figma_figma__whoami",
+      "mcp__plugin_figma_figma__get_metadata",
+      "mcp__ClaudeTalkToFigma__join_channel",
+      "mcp__ClaudeTalkToFigma__get_document_info",
+      "mcp__ClaudeTalkToFigma__get_node_info",
+      "mcp__ClaudeTalkToFigma__get_selection",
+      "Bash(tr:*)",
+      "mcp__ClaudeTalkToFigma__get_local_components",
+      "mcp__ClaudeTalkToFigma__get_remote_components",
+      "mcp__ClaudeTalkToFigma__delete_node",
+      "mcp__ClaudeTalkToFigma__create_frame",
+      "mcp__ClaudeTalkToFigma__set_corner_radius",
+      "mcp__ClaudeTalkToFigma__set_auto_layout",
+      "mcp__ClaudeTalkToFigma__create_rectangle",
+      "mcp__ClaudeTalkToFigma__create_text",
+      "mcp__ClaudeTalkToFigma__set_fill_color",
+      "mcp__ClaudeTalkToFigma__export_node_as_image",
+      "mcp__jetbrains__create_new_file",
+      "mcp__jetbrains__build_project",
+      "Bash(pnpm lint:*)",
+      "Bash(npx gluestack-ui:*)",
+      "mcp__brave-search__brave_web_search",
+      "Bash(xargs ls:*)",
+      "mcp__jetbrains__search_in_files_by_regex",
+      "Bash(tree:*)",
+      "mcp__cclsp__get_diagnostics",
+      "mcp__idea__get_file_text_by_path",
+      "Bash(pnpm exec tsc:*)",
+      "mcp__idea__get_file_problems",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "mcp__Claude_in_Chrome__tabs_create_mcp",
+      "mcp__Claude_in_Chrome__navigate",
+      "mcp__Claude_in_Chrome__computer",
+      "mcp__MCP_DOCKER__mcp-find",
+      "Bash(npm install:*)",
+      "Bash(ast-grep:*)",
+      "Bash(npx:*)",
+      "Bash(npm search:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(uv:*)",
+      "Bash(uvx:*)",
+      "Bash(pip install:*)",
+      "Bash(semgrep --version:*)",
+      "mcp__mongodb__list-databases",
+      "mcp__mongodb__list-collections",
+      "mcp__figma-desktop__get_screenshot",
+      "mcp__figma-desktop__get_design_context",
+      "mcp__figma-desktop__get_metadata",
+      "WebFetch(domain:localhost)",
+      "Bash(grep:*)",
+      "Bash(done)",
+      "Bash(cat:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/ts-diagnostics.sh\"",
+            "timeout": 30,
+            "statusMessage": "TypeScript diagnostics..."
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/track-edited-files.sh\"",
+            "timeout": 5,
+            "statusMessage": "Tracking edited file..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/reset-tracked-files.sh\"",
+            "timeout": 5,
+            "statusMessage": "Resetting file tracker..."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/jetbrains-diagnostics.sh\"",
+            "timeout": 120,
+            "statusMessage": "Running JetBrains IDE diagnostics on edited files..."
+          }
+        ]
+      }
+    ]
+  }
+}
